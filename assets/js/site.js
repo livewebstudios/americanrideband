@@ -238,4 +238,30 @@
         });
     });
   });
+
+  /* ---------- flag backgrounds: wave in the wind ----------
+     Slices the flag into vertical strips; each strip rises, falls and catches
+     light a beat after its neighbor, so a ripple travels across the flag.
+     CSS transforms and opacity only. Skipped for reduced motion. */
+  if (!ARB.reduced) {
+    var STRIPS = 72;
+    var flags = document.querySelectorAll('[data-bg-flag] i');
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle('is-paused', !en.isIntersecting); });
+    }, { rootMargin: '100px' }) : null;
+    flags.forEach(function (el) {
+      var frag = document.createDocumentFragment();
+      for (var k = 0; k < STRIPS; k++) {
+        var b = document.createElement('b');
+        b.style.left = (k * 100 / STRIPS) + '%';
+        b.style.backgroundPosition = (k * 100 / (STRIPS - 1)) + '% 50%';
+        b.style.setProperty('--k', k);
+        frag.appendChild(b);
+      }
+      el.appendChild(frag);
+      el.style.setProperty('--n', STRIPS);
+      el.classList.add('is-waving');
+      if (io) io.observe(el);
+    });
+  }
 })();
