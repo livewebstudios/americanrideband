@@ -7,6 +7,7 @@
    - The iframe stays rendered (1px tall, clipped), never display:none.
    - If the API is blocked, errors, or is not READY within 4 seconds, the standard
      compact SoundCloud embed (166px) shows inside the same card. Never an empty box.
+   - If a tap does not start playback within 3.5 seconds, the native embed is shown too.
    - No autoplay, ever. One sound at a time (see site.js). */
 (function () {
   'use strict';
@@ -41,7 +42,7 @@
     var elapsed = el.querySelector('[data-elapsed]');
     var total = el.querySelector('[data-total]');
     var embed = el.getAttribute('data-embed');
-    var iframe = null, widget = null, ready = false, failed = false, duration = 0, dragging = false, timer = null;
+    var iframe = null, widget = null, ready = false, failed = false, duration = 0, dragging = false, timer = null, startTimer = null, startPos = 0, moved = true, lastPos = 0;
 
     function setPlaying(on) {
       btn.setAttribute('aria-pressed', String(on));
@@ -55,8 +56,8 @@
       elapsed.textContent = fmt(ms);
       seek.setAttribute('aria-valuetext', fmt(ms) + ' of ' + fmt(duration));
     }
-    function fallback() {
-      if (ready || failed) return;
+    function fallback(force) {
+      if ((ready && !force) || failed) return;
       failed = true;
       clearTimeout(timer);
       el.classList.remove('is-loading');
@@ -95,7 +96,12 @@
         });
         widget.bind(E.PAUSE, function () { setPlaying(false); });
         widget.bind(E.FINISH, function () { setPlaying(false); setPos(0); });
-        widget.bind(E.PLAY_PROGRESS, function (e) { if (e && typeof e.currentPosition === 'number') setPos(e.currentPosition); });
+        widget.bind(E.PLAY_PROGRESS, function (e) {
+          if (!e || typeof e.currentPosition !== 'number') return;
+          lastPos = e.currentPosition;
+          if (lastPos > startPos + 300) moved = true;
+          setPos(lastPos);
+        });
         if (E.ERROR) widget.bind(E.ERROR, function () { if (!ready) fallback(); });
       }, fallback);
     }
@@ -114,7 +120,17 @@
 
     btn.addEventListener('click', function () {
       if (!ready || !widget) return;
+      var wasPlaying = el.classList.contains('is-playing');
       widget.toggle();
+      // Safety net: if a tap does not start playback (some phones block cross-frame play),
+      // show the native SoundCloud embed so the listener can press play inside it.
+      if (!wasPlaying) {
+        startPos = lastPos; moved = false;
+        clearTimeout(startTimer);
+        startTimer = setTimeout(function () {
+          if (!moved) { try { widget.pause(); } catch (err) { /* ignore */ } setPlaying(false); fallback(true); }
+        }, 3500);
+      }
     });
     seek.addEventListener('input', function () {
       dragging = true;
@@ -123,7 +139,7 @@
       seek.style.setProperty('--p', (seek.value / 10).toFixed(1) + '%');
     });
     seek.addEventListener('change', function () {
-      if (widget && duration) widget.seekTo((seek.value / 1000) * duration);
+      if (widget && duration) { lastPos = (seek.value / 1000) * duration; startPos = lastPos; widget.seekTo(lastPos); }
       dragging = false;
     });
     window.addEventListener('arb:sound', function (e) {

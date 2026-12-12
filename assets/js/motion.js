@@ -38,8 +38,9 @@
   var heroIn = document.querySelectorAll('[data-hero-in]');
   if (heroIn.length) {
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.15 });
-    tl.fromTo(heroIn[0], { opacity: 0, y: 46, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1.1 })
-      .fromTo(heroIn[1], { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.7, ease: 'back.out(1.6)' }, '-=0.5')
+    // The logo is the LCP element: it rises and settles but is never hidden.
+    tl.fromTo(heroIn[0], { y: 46, scale: 0.96 }, { y: 0, scale: 1, duration: 0.9 })
+      .fromTo(heroIn[1], { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.8, ease: 'expo.out' }, '-=0.5')
       .fromTo([].slice.call(heroIn, 2), { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.12 }, '-=0.3');
   }
 
@@ -60,11 +61,11 @@
     });
     if (plaques.length) ST.batch(plaques, {
       start: 'top 92%', once: true,
-      onEnter: function (batch) { gsap.to(batch, { opacity: 1, rotationX: 0, duration: 0.9, stagger: 0.06, ease: 'back.out(1.4)', transformPerspective: 600 }); }
+      onEnter: function (batch) { gsap.to(batch, { opacity: 1, rotationX: 0, duration: 0.9, stagger: 0.06, ease: 'expo.out', transformPerspective: 600 }); }
     });
     tilts.forEach(function (el) {
       gsap.to(el, {
-        opacity: 1, y: 0, rotation: el.classList.contains('shot') ? -1.6 : 0, duration: 1.1, ease: 'power3.out',
+        opacity: 1, y: 0, rotation: el.classList.contains('shot') ? -1.6 : 0, duration: 0.9, ease: 'power3.out',
         scrollTrigger: { trigger: el, start: 'top 88%', once: true }
       });
     });
