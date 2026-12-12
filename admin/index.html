@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>American Ride Band | Site Admin</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<!-- LWS admin: Decap owns the login. Identity widget and Decap load as plain static tags.
+     Decap is pinned to exactly 3.1.2 (later versions crash on an empty optional image field). -->
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<style>
+  #lws-badge{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;line-height:0}
+  #lws-badge img{width:150px;height:auto;opacity:.85}
+  #lws-badge img:hover{opacity:1}
+  body.lws-in #lws-badge{display:none}
+</style>
+</head>
+<body>
+<div id="lws-badge"><a href="https://livewebstudios.com" target="_blank" rel="noopener"><img src="../assets/img/verifiedsecured.png" alt="Verified and Secured by Live Web Studios" width="150" height="37"></a></div>
+<script src="https://unpkg.com/decap-cms@3.1.2/dist/decap-cms.js"></script>
+<script>
+  // Hide the badge once someone is logged in, so it never covers the editor.
+  (function () {
+    function mark(user) { document.body.classList.toggle('lws-in', !!user); }
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on('init', mark);
+      window.netlifyIdentity.on('login', mark);
+      window.netlifyIdentity.on('logout', function () { mark(null); });
+    }
+  })();
+</script>
+</body>
+</html>
