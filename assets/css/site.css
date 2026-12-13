@@ -89,7 +89,8 @@ em.gold,h1 em,h2 em{font-style:normal;color:var(--gold)}
 .site-nav.is-scrolled::before{transform:scaleY(.86)}
 .site-nav.is-scrolled::after{opacity:1;transform:scaleY(.86)}
 .nav-in{position:relative;z-index:1;height:100%;display:flex;align-items:center;gap:20px;padding-inline:var(--gutter);transition:transform .35s var(--ease)}
-.site-nav.is-scrolled .nav-in{transform:translateY(-5px)}
+/* lift lives on .nav-in only at desktop: a transform there would trap the fixed mobile .nav-panel inside the 72px bar */
+@media (min-width:900px){.site-nav.is-scrolled .nav-in{transform:translateY(-5px)}}
 .brand{display:block;flex:none;padding-block:5px;transition:transform .35s var(--ease);transform-origin:0 50%}
 .brand img{width:clamp(170px,18vw,228px);height:auto}
 .site-nav.is-scrolled .brand{transform:scale(.9)}
@@ -100,6 +101,11 @@ em.gold,h1 em,h2 em{font-style:normal;color:var(--gold)}
 .menu-btn[aria-expanded="true"] .bars::before{transform:translateY(6px) rotate(45deg)}
 .menu-btn[aria-expanded="true"] .bars i{opacity:0}
 .menu-btn[aria-expanded="true"] .bars::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:899px){
+  .menu-btn{transition:transform .35s var(--ease)}
+  .site-nav.is-scrolled .brand{transform:translateY(-5px) scale(.9)}
+  .site-nav.is-scrolled .menu-btn{transform:translateY(-5px)}
+}
 .nav-panel{position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 500px at 50% 20%,#16368099,transparent 70%),var(--navy);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;padding:calc(var(--nav-h) + 20px) var(--gutter) 40px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s .3s}
 .nav-panel.is-open{opacity:1;visibility:visible;transition:opacity .3s var(--ease)}
 .nav-links{list-style:none;display:flex;flex-direction:column;align-items:center;gap:6px}
