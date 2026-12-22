@@ -23,5 +23,3 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    # STAGING: remove this header at launch, together with the noindex meta tags.
-    X-Robots-Tag = "noindex"
