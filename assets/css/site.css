@@ -242,7 +242,11 @@ body.menu-open{overflow:hidden}
 .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 14px;background:linear-gradient(#0000,#050b1cf5);font-family:var(--f-head);font-weight:800;font-size:clamp(18px,1.8vw,24px);letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
 .cap small{display:block;font-family:var(--f-body);font-weight:600;font-size:14px;letter-spacing:.14em;color:var(--ice);margin-bottom:4px}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:22px}
+/* 1, 2 or 3 across; a short last row is centered so it never leaves a hole on one side */
+.vid-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:22px}
+.vid-grid .vid{flex:0 0 100%}
+@media (min-width:672px){.vid-grid .vid{flex-basis:calc((100% - 18px)/2)}}
+@media (min-width:1016px){.vid-grid .vid{flex-basis:calc((100% - 36px)/3)}}
 .vid-grid .play{width:58px;height:58px;margin:-29px 0 0 -29px}
 .vid-grid .play::after{left:23px;top:17px;border-width:12px;border-left-width:19px}
 .songs{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none}
@@ -381,6 +385,13 @@ body.menu-open{overflow:hidden}
 .lb-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);font-size:15px}
 .lb-stage{display:grid;place-items:center;min-height:0;padding:10px 0}
 .lb-stage img{max-width:100%;max-height:calc(100svh - 150px);width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 0 0 2px var(--gold),0 30px 80px #000}
+.lb-stage > *{grid-area:1/1}
+.lb-stage:not(.is-ready) img{visibility:hidden}
+.lb-spin{display:none;width:52px;height:52px;border-radius:50%;border:4px solid #ffffff40;border-top-color:var(--gold);animation:spin .9s linear infinite}
+.lb-stage.is-loading .lb-spin{display:block}
+.lb-err{color:var(--body);text-align:center;padding:0 12px}
+.lb-err:empty{display:none}
+@media (prefers-reduced-motion:reduce){.lb-spin{animation:none}}
 .lb-cap{text-align:center;color:var(--body);min-height:1.5em}
 .lb-btn{background:var(--navy-2);border:0;box-shadow:inset 0 0 0 1px var(--line);color:var(--white);font-family:var(--f-head);font-weight:900;letter-spacing:.12em;padding:10px 16px;border-radius:6px;min-height:44px;min-width:44px;cursor:pointer;font-size:17px}
 .lb-btn:hover{box-shadow:inset 0 0 0 2px var(--gold)}
@@ -566,6 +577,11 @@ body.menu-open{overflow:hidden}
   .mascot-rays{animation:spin 60s linear infinite}
   .mascot-cup{animation:cupbob 5s ease-in-out infinite}
   .mascot::before{animation:breathe 4s ease-in-out infinite alternate}
+}
+/* Phones and touch tablets: the lights stay, but hold still with no blur or blending. site.js and motion.js use the same query (ARB.light). */
+@media (max-width:899px),(pointer:coarse){
+  .beam{animation:none}
+  .bg-lights i{animation:none;will-change:auto;filter:none;mix-blend-mode:normal;opacity:.6}
 }
 @keyframes lightsweep{from{transform:rotate(calc(var(--a) - 16deg))}to{transform:rotate(calc(var(--a) + 16deg))}}
 @keyframes spin{to{rotate:360deg}}

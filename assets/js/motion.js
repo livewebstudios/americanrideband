@@ -15,8 +15,10 @@
   if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
   var ST = window.ScrollTrigger;
 
-  /* ---------- Lenis smooth scroll (wheel only; touch stays native) ---------- */
-  if (window.Lenis) {
+  /* ---------- Lenis smooth scroll (mouse wheel only) ----------
+     Not started on phones and touch tablets: scrolling and #anchor links are native there,
+     and scroll-padding-top in site.css keeps the target below the sticky nav. */
+  if (window.Lenis && !ARB.light) {
     var lenis = new window.Lenis({ lerp: 0.12, smoothWheel: true });
     ARB.lenis = lenis;
     if (ST) lenis.on('scroll', ST.update);
