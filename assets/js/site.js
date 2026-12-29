@@ -8,6 +8,8 @@
   ARB.base = body.getAttribute('data-base') || './';
   ARB.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   ARB.saveData = !!(navigator.connection && navigator.connection.saveData);
+  // Phones and touch tablets get the light version: still flag, still lights, native scroll. Matches the CSS block of the same query.
+  ARB.light = window.matchMedia('(max-width: 899px), (pointer: coarse)').matches;
   // Prefix a data-driven path with the page base. Decap stores "/assets/x.jpg": strip the slash first.
   ARB.path = function (p) {
     if (!p) return '';
@@ -120,7 +122,7 @@
   }
 
   /* ---------- Lightbox (keyboard accessible) ---------- */
-  var lb, lbImg, lbCap, lbCount, lbItems = [], lbIndex = 0, lbReturn = null;
+  var lb, lbStage, lbImg, lbErr, lbCap, lbCount, lbItems = [], lbIndex = 0, lbReturn = null, lbReq = 0, lbNear = [];
   function buildLightbox() {
     lb = document.createElement('div');
     lb.className = 'lightbox';
@@ -128,10 +130,12 @@
     lb.setAttribute('aria-modal', 'true');
     lb.setAttribute('aria-label', 'Image viewer');
     lb.innerHTML = '<div class="lb-top"><span data-lb-count></span><button class="lb-btn" type="button" data-lb-close>CLOSE</button></div>' +
-      '<div class="lb-stage"><img alt="" data-lb-img></div>' +
+      '<div class="lb-stage"><img alt="" data-lb-img><span class="lb-spin" aria-hidden="true"></span><p class="lb-err" role="status" data-lb-err></p></div>' +
       '<div class="lb-top"><p class="lb-cap" data-lb-cap></p><div class="lb-nav"><button class="lb-btn" type="button" data-lb-prev aria-label="Previous image">&#8592;</button><button class="lb-btn" type="button" data-lb-next aria-label="Next image">&#8594;</button></div></div>';
     document.body.appendChild(lb);
+    lbStage = lb.querySelector('.lb-stage');
     lbImg = lb.querySelector('[data-lb-img]');
+    lbErr = lb.querySelector('[data-lb-err]');
     lbCap = lb.querySelector('[data-lb-cap]');
     lbCount = lb.querySelector('[data-lb-count]');
     lb.querySelector('[data-lb-close]').addEventListener('click', closeLb);
@@ -150,10 +154,40 @@
       }
     });
   }
+  function lbState(state) { // 'loading', 'ready' or 'error'
+    lbStage.classList.toggle('is-loading', state === 'loading');
+    lbStage.classList.toggle('is-ready', state === 'ready');
+    lbStage.setAttribute('aria-busy', String(state === 'loading'));
+    lbErr.textContent = state === 'error' ? 'This photo did not load. Try the next one.' : '';
+  }
+  function preloadNear() {
+    if (lbItems.length < 2) return;
+    lbNear = [1, -1].map(function (d) {
+      var im = new Image();
+      im.src = lbItems[(lbIndex + d + lbItems.length) % lbItems.length].getAttribute('data-full');
+      return im;
+    });
+  }
+  function loadLb(src) {
+    var req = ++lbReq; // a slower, older request must never replace a newer one
+    var im = new Image();
+    var settled = false;
+    var done = function (ok) {
+      if (settled || req !== lbReq) return;
+      settled = true;
+      if (ok) { lbImg.src = src; lbState('ready'); preloadNear(); }
+      else lbState('error');
+    };
+    lbState('loading');
+    im.onload = function () { done(true); };
+    im.onerror = function () { done(false); };
+    im.src = src;
+    if (im.complete && im.naturalWidth) done(true); // already cached: no spinner flash
+  }
   function showLb(i) {
     lbIndex = (i + lbItems.length) % lbItems.length;
     var it = lbItems[lbIndex];
-    lbImg.src = it.getAttribute('data-full');
+    loadLb(it.getAttribute('data-full'));
     var inner = it.querySelector('img');
     lbImg.alt = inner ? inner.alt : '';
     lbCap.textContent = it.getAttribute('data-caption') || (inner ? inner.alt : '');
@@ -164,6 +198,7 @@
     lbCount.hidden = !multi;
   }
   function closeLb() {
+    lbReq++; // cancel any pending swap
     lb.classList.remove('is-open');
     body.classList.remove('menu-open');
     if (ARB.lenis) ARB.lenis.start();
@@ -242,8 +277,9 @@
   /* ---------- flag backgrounds: wave in the wind ----------
      Slices the flag into vertical strips; each strip rises, falls and catches
      light a beat after its neighbor, so a ripple travels across the flag.
-     CSS transforms and opacity only. Skipped for reduced motion. */
-  if (!ARB.reduced) {
+     CSS transforms and opacity only. Skipped for reduced motion and on
+     phones and touch tablets, where the plain CSS flag stays still. */
+  if (!ARB.reduced && !ARB.light) {
     var STRIPS = 72;
     var flags = document.querySelectorAll('[data-bg-flag] i');
     var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
