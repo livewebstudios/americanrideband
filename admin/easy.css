@@ -84,3 +84,4 @@ body.ez-room .Toastify,body.ez-start .Toastify{display:none}
 .ez-pic img{position:relative;background:#101a33}
 .ez-card.is-gone .ez-pic::before{content:none}
 body.ez-start #lws-badge{display:none}
+#ez-home p a[href^="tel:"]{margin:0;padding:0}

@@ -12,7 +12,7 @@
 
   var home = el('<main id="ez-home" hidden><div class="ez-yay" role="status"></div><h1>What do you want to change?</h1>' +
     '<div class="ez-pickers"><a href="' + SCREENS.photos.hash + '"><span aria-hidden="true">&#128247;</span>PHOTOS</a><a href="' + SCREENS.tour.hash + '"><span aria-hidden="true">&#128197;</span>SHOWS</a></div>' +
-    '<p>Stuck? Call Jon at Live Web Studios.</p><p><a href="../">See the website</a> <button type="button" data-out>Log out</button></p></main>');
+    '<p>Stuck? Call Jon at <a href="tel:+17328019611">732-801-9611</a>.</p><p><a href="../" target="_blank" rel="noopener">See the website</a> <button type="button" data-out>Log out</button></p></main>');
   var top = el('<div id="ez-top" hidden><button type="button" data-back>&#8592; BACK</button><strong></strong></div>');
   var bar = el('<div id="ez-save" hidden><span role="status"></span><button type="button">SAVE</button></div>');
   var yay = home.querySelector('.ez-yay');
