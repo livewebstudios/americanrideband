@@ -9,6 +9,7 @@
 <!-- LWS admin: Decap owns the login. Identity widget and Decap load as plain static tags.
      Decap is pinned to exactly 3.1.2 (later versions crash on an empty optional image field). -->
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<link rel="stylesheet" href="easy.css?v=1">
 <style>
   #lws-badge{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;line-height:0}
   #lws-badge img{width:150px;height:auto;opacity:.85}
@@ -19,6 +20,8 @@
 <body>
 <div id="lws-badge"><a href="https://livewebstudios.com" target="_blank" rel="noopener"><img src="../assets/img/verifiedsecured.png" alt="Verified and Secured by Live Web Studios" width="150" height="37"></a></div>
 <script src="https://unpkg.com/decap-cms@3.1.2/dist/decap-cms.js"></script>
+<script src="photos-widget.js?v=1"></script>
+<script src="easy-save.js?v=1"></script>
 <script>
   // Hide the badge once someone is logged in, so it never covers the editor.
   (function () {

@@ -1,0 +1,86 @@
+/* The band's easy editor: big photo cards and one big save button. */
+.ez{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14213d;font-size:18px;line-height:1.4;padding:4px 0 0}
+.ez *{box-sizing:border-box}
+.ez button{font:inherit;cursor:pointer}
+.ez-add{display:block;width:100%;min-height:84px;border:0;border-radius:14px;background:#1554c0;color:#fff;font-size:26px!important;font-weight:800!important}
+.ez-add:hover{background:#0f429a}
+.ez-add[disabled]{opacity:.65;cursor:wait}
+.ez-msg{margin:14px 0;padding:14px 16px;border-radius:10px;background:#eef4ff;font-weight:600}
+.ez-msg--bad{background:#ffe9ea;color:#8d0f1f}
+.ez-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:18px}
+.ez-card{border:2px solid #cdd6e6;border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ez-card.is-new{border-color:#14803c}
+.ez-card.is-gone{border-color:#b3142a;border-style:dashed}
+.ez-pic{position:relative;height:210px;background:#101a33}
+.ez-pic img{width:100%;height:100%;object-fit:contain;display:block}
+.ez-card.is-gone .ez-pic img{opacity:.25}
+.ez-tag{position:absolute;top:10px;left:10px;background:#14803c;color:#fff;font-weight:800;font-size:15px;padding:4px 10px;border-radius:6px}
+.ez-card.is-gone .ez-tag{background:#b3142a}
+.ez-body{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ez-body label{font-size:15px;font-weight:600}
+.ez-body input{width:100%;margin-top:4px;font:inherit;font-size:16px;padding:10px;border:1px solid #8592ab;border-radius:8px;color:#14213d;background:#fff}
+.ez-btn{margin-top:auto;min-height:52px;border-radius:10px;font-weight:800!important;border:2px solid #b3142a;background:#fff;color:#b3142a}
+.ez-btn:hover{background:#b3142a;color:#fff}
+.ez-btn--back{border-color:#14803c;color:#14803c}
+.ez-btn--back:hover{background:#14803c}
+.ez button:focus-visible,.ez input:focus-visible,#ez-save button:focus-visible{outline:4px solid #ffb703;outline-offset:2px}
+
+#ez-save{position:fixed;left:0;right:0;bottom:0;z-index:9998;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 20px #0003;display:flex;align-items:center;justify-content:center;gap:18px;font:600 18px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14213d}
+#ez-save[hidden]{display:none}
+#ez-save button{min-height:64px;padding:0 44px;border:0;border-radius:12px;background:#14803c;color:#fff;font:800 24px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+#ez-save button:hover{background:#0e6630}
+#ez-save button[hidden]{display:none}
+#ez-save.is-bad{background:#ffe9ea}
+body.ez-room{padding-bottom:110px}
+@media (max-width:600px){
+  #ez-save{flex-direction:column;gap:8px;text-align:center;font-size:16px}
+  #ez-save button{width:100%}
+  .ez-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ez-pic{height:150px}
+  .ez-body{padding:8px}
+}
+
+/* Start screen and top bar. Decap's own header and toolbar are tucked away (still there, still working). */
+#ez-home[hidden],#ez-top[hidden]{display:none}
+#ez-home{position:fixed;inset:0;z-index:9000;overflow:auto;background:#0b1733;color:#fff;text-align:center;padding:8vh 20px 40px;font:500 19px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#ez-home h1{font-size:clamp(28px,6vw,46px);font-weight:800;margin:0 0 32px;color:#fff}
+.ez-pickers{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin-bottom:36px}
+.ez-pickers a{flex:1 1 260px;max-width:340px;padding:30px 20px;border-radius:20px;background:#1554c0;color:#fff;font-size:34px;font-weight:800;text-decoration:none}
+.ez-pickers a:hover{background:#2468dc}
+.ez-pickers span{display:block;font-size:76px;line-height:1.25}
+#ez-home p{color:#dbe4f7;margin:0 0 6px}
+#ez-home p a,#ez-home p button{color:#fff;background:none;border:0;font:inherit;text-decoration:underline;padding:12px;cursor:pointer}
+#ez-home :focus-visible,#ez-top :focus-visible{outline:4px solid #ffb703;outline-offset:2px}
+#ez-top{position:fixed;top:0;left:0;right:0;height:64px;z-index:9997;background:#0b1733;color:#fff;display:flex;align-items:center;gap:18px;padding:0 14px;font:800 22px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#ez-top button{min-height:46px;padding:0 18px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;font:inherit;font-size:18px;cursor:pointer}
+body.ez-start #nc-root header,body.ez-room #nc-root header,body.ez-room [class*="ToolbarContainer"],body.ez-room [class*="-ViewControls"]{display:none!important}
+body.ez-start #nc-root{display:none}
+body.ez-room,body.ez-room #nc-root,body.ez-room #nc-root [class*="AppMainContainer"],body.ez-room #nc-root [class*="EditorContainer"],body.ez-room #nc-root [class*="NoPreviewContainer"],body.ez-room #nc-root [class*="ControlPaneContainer"]{min-width:0!important;max-width:100%!important}
+body.ez-room #nc-root [class*="ControlPaneContainer"]{width:100%!important}
+body.ez-room #lws-badge{display:none}
+
+/* Shows list: words instead of Decap's small icons. */
+.ez-poster img{display:block;max-width:220px;max-height:260px;margin:0 0 12px;border-radius:8px}
+.ez-poster .ez-add{min-height:60px;font-size:20px!important}
+.ez-poster .ez-btn{width:100%;margin-top:10px}
+.ez-date input{width:100%;min-height:56px;font:inherit;padding:10px;border:2px solid #dfdfe3;border-radius:5px;background:#fff;color:#14213d}
+body.ez-room [class*="TopBarContainer"]{flex-wrap:wrap;gap:12px;padding:12px!important}
+body.ez-room [class*="ExpandButtonContainer"]{display:none!important}
+body.ez-room [class*="-AddButton"]{width:100%;min-height:76px;justify-content:center;border-radius:14px;background:#1554c0!important;color:#fff!important;font:800 24px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;text-transform:uppercase}
+body.ez-room [class*="-AddButton"] svg{fill:#fff}
+body.ez-room [class*="ListItemTopBar"]{height:auto!important;gap:10px;padding:10px;background:#e9edf5!important}
+body.ez-room [class*="ListItemTopBar"] [aria-roledescription="sortable"]{display:none!important}
+body.ez-room [class*="ListItemTopBar"] button{flex:1;width:auto;height:50px;border-radius:10px;border:2px solid #1554c0;background:#fff;color:#1554c0;font:800 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body.ez-room [class*="ListItemTopBar"] button>span{display:none}
+body.ez-room [class*="ListItemTopBar"] button:first-child::after{content:"CHANGE"}
+body.ez-room [class*="ListItemTopBar"] button:last-child{border-color:#b3142a;color:#b3142a}
+body.ez-room [class*="ListItemTopBar"] button:last-child::after{content:"REMOVE"}
+body.ez-room [class*="NestedObjectLabel"]{font-size:18px;font-weight:700;color:#14213d;background:#e9edf5}
+/* The green bar already says what happened, so Decap's pop-ups stay out of the way. */
+body.ez-room .Toastify,body.ez-start .Toastify{display:none}
+#ez-home .ez-yay:not(:empty){max-width:700px;margin:0 auto 32px;padding:18px 22px;border-radius:14px;background:#14803c;color:#fff;font-size:24px;font-weight:800;line-height:1.3}
+/* A photo saved a moment ago may not be on the site yet. */
+.ez-pic::before{content:"On its way. Check back in 1 minute.";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#fff;font-size:16px}
+.ez-pic img{position:relative;background:#101a33}
+.ez-card.is-gone .ez-pic::before{content:none}
+body.ez-start #lws-badge{display:none}

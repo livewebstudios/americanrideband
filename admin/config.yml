@@ -1,5 +1,6 @@
 # American Ride Band: Decap CMS (pinned to 3.1.2 in admin/index.html)
-# One collection, one file. No blog. The band adds dates and a poster for each date.
+# Two screens, one file each. No blog. The band adds and removes photos and shows.
+# The photo screen is our own field (admin/photos-widget.js). The green SAVE bar is admin/easy-save.js.
 backend:
   name: git-gateway
   branch: main
@@ -7,13 +8,29 @@ backend:
 logo_url: https://livewebstudios.com/hlink/logofaceFINAL.png
 site_url: https://americanrideband.com
 display_url: https://americanrideband.com
+show_preview_links: false
 
 media_folder: "assets/posters"
 public_folder: "/assets/posters"
 
 collections:
+  - name: photos
+    label: "Photos"
+    editor: { preview: false }
+    files:
+      - name: live
+        label: "Photos"
+        file: "content/photos.json"
+        description: "Add or remove photos on the Media page."
+        fields:
+          - label: "Photos on the website"
+            name: photos
+            widget: arb-photos
+            media_folder: "/assets/img/gallery/uploads"
+            public_folder: "/assets/img/gallery/uploads"
   - name: tour
     label: "Tour Dates"
+    editor: { preview: false }
     files:
       - name: shows
         label: "Shows"
@@ -22,11 +39,13 @@ collections:
         fields:
           - label: "Shows"
             name: shows
+            label_singular: "Show"
             widget: list
+            collapsed: true
             add_to_top: true
             summary: "{{fields.date}} · {{fields.venue}}"
             fields:
-              - { label: "Date", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: "Date", name: date, widget: arb-date }
               - { label: "Show time", name: time, widget: string, hint: "Example: 8:00 PM" }
               - { label: "Venue", name: venue, widget: string }
               - { label: "Street address", name: address, widget: string, required: false }
@@ -34,6 +53,6 @@ collections:
               - { label: "Venue phone", name: phone, widget: string, required: false }
               - { label: "Button", name: link_label, widget: select, options: ["Get tickets", "Venue info", "Call for seats"], default: "Get tickets" }
               - { label: "Ticket or venue link", name: link_url, widget: string, required: false }
-              - { label: "Poster", name: poster, widget: image, required: false, hint: "Square works best. 1200 x 1200, under 1 MB." }
+              - { label: "Poster", name: poster, widget: arb-poster, required: false, hint: "You can skip this." }
               - { label: "Note", name: note, widget: text, required: false, hint: "Doors time, dinner, anything a fan should know." }
               - { label: "Sold out", name: sold_out, widget: boolean, default: false }
