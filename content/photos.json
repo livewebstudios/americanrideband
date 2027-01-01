@@ -1,12 +1,6 @@
 {
   "photos": [
     {
-      "src": "assets/img/gallery/uploads/photo-mydcgeh5-0.jpg",
-      "w": 213,
-      "h": 320,
-      "caption": ""
-    },
-    {
       "src": "assets/img/gallery/arb-live-07.jpg",
       "thumb": "assets/img/gallery/thumbs/arb-live-07.jpg",
       "w": 701,
