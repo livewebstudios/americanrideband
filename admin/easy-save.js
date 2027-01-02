@@ -1,17 +1,21 @@
-/* The band's easy admin: a start screen with two big buttons, and one green SAVE bar.
+/* The band's easy admin: a start screen with three big buttons, and one green SAVE bar.
    It sits on top of Decap 3.1.2 and presses Decap's own buttons, so saving, login and
    validation are still Decap's. If Decap is ever upgraded, re-test this file: it finds
    Decap's parts by class name. Decap's own screens stay reachable if this file is removed. */
 (function () {
   'use strict';
-  var SCREENS = { photos: { hash: '#/collections/photos/entries/live', title: 'PHOTOS' }, tour: { hash: '#/collections/tour/entries/shows', title: 'SHOWS' } };
+  var SCREENS = {
+    tour: { hash: '#/collections/tour/entries/shows', title: 'TOUR DATES', button: 'ADD TOUR DATES', icon: '&#128197;' },
+    photos: { hash: '#/collections/photos/entries/live', title: 'BAND PHOTOS', button: 'ADD BAND PHOTOS', icon: '&#127928;' },
+    fans: { hash: '#/collections/fans/entries/fans', title: 'FAN PHOTOS', button: 'ADD FAN PHOTOS', icon: '&#128247;' }
+  };
   var saving = false, saved = false, problem = '';
 
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
   function part(name) { return document.querySelector('#nc-root [class*="' + name + '"]'); }
 
   var home = el('<main id="ez-home" hidden><div class="ez-yay" role="status"></div><h1>What do you want to change?</h1>' +
-    '<div class="ez-pickers"><a href="' + SCREENS.photos.hash + '"><span aria-hidden="true">&#128247;</span>PHOTOS</a><a href="' + SCREENS.tour.hash + '"><span aria-hidden="true">&#128197;</span>SHOWS</a></div>' +
+    '<div class="ez-pickers">' + Object.keys(SCREENS).map(function (k) { var s = SCREENS[k]; return '<a href="' + s.hash + '"><span aria-hidden="true">' + s.icon + '</span>' + s.button + '</a>'; }).join('') + '</div>' +
     '<p>Stuck? Call Jon at <a href="tel:+17328019611">732-801-9611</a>.</p><p><a href="../" target="_blank" rel="noopener">See the website</a> <button type="button" data-out>Log out</button></p></main>');
   var top = el('<div id="ez-top" hidden><button type="button" data-back>&#8592; BACK</button><strong></strong></div>');
   var bar = el('<div id="ez-save" hidden><span role="status"></span><button type="button">SAVE</button></div>');

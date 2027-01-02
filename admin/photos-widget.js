@@ -1,11 +1,11 @@
-/* The band's photo screen: one blue ADD PHOTOS button, and a REMOVE button under every
-   photo. Registered as the "arb-photos" field used in config.yml.
+/* The band's photo screens (band photos and fan photos): one blue ADD button, and a REMOVE
+   button under every photo. Registered as the "arb-photos" field used in config.yml, where
+   each screen sets its own upload folder (media_folder) and button words (add_label).
    Photos are shrunk in the browser before upload (phones send huge files) and given a
    unique name, so a second "image.jpg" can never replace the first.
    Also holds "arb-poster" (one-tap poster upload) and "arb-date" (a plain date box). */
 (function () {
   'use strict';
-  var FOLDER = 'assets/img/gallery/uploads/'; // must match media_folder on the field in config.yml
   var MAX = 1600;
   var h = window.h;
   var local = {}; // photos added in this visit, shown from memory until the site rebuilds
@@ -42,6 +42,7 @@
       this.state.gone.forEach(function (g) { list.splice(Math.min(g.at, list.length), 0, g.photo); });
       return list;
     },
+    folder: function () { return this.props.field.get('media_folder').replace(/^\/+|\/+$/g, '') + '/'; },
     isGone: function (src) { return this.state.gone.some(function (g) { return g.photo.src === src; }); },
 
     pick: function () { this.input.click(); },
@@ -51,15 +52,15 @@
       e.target.value = '';
       if (!files.length) return;
       self.setState({ busy: true, bad: false, msg: 'Getting your photo ready. Please wait...' });
-      var added = [], failed = 0;
+      var added = [], failed = 0, folder = self.folder();
       files.reduce(function (chain, file, i) {
         return chain.then(function () {
           return shrink(file).then(function (r) {
             var name = 'photo-' + Date.now().toString(36) + '-' + i + '.jpg';
             var f = new File([r.blob], name, { type: 'image/jpeg' });
             return Promise.resolve(self.props.onPersistMedia(f, { field: self.props.field })).then(function () {
-              local[FOLDER + name] = URL.createObjectURL(r.blob);
-              added.push({ src: FOLDER + name, w: r.w, h: r.h, caption: '' });
+              local[folder + name] = URL.createObjectURL(r.blob);
+              added.push({ src: folder + name, w: r.w, h: r.h, caption: '' });
             });
           }).catch(function () { failed++; });
         });
@@ -100,7 +101,7 @@
       var self = this, s = this.state;
       return h('div', { className: 'ez', id: this.props.forID },
         h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', multiple: true, style: { display: 'none' }, 'data-ez-file': true, ref: function (el) { self.input = el; }, onChange: this.add }),
-        h('button', { type: 'button', className: 'ez-add', disabled: s.busy, onClick: this.pick }, s.busy ? 'PLEASE WAIT...' : '+ ADD PHOTOS'),
+        h('button', { type: 'button', className: 'ez-add', disabled: s.busy, onClick: this.pick }, s.busy ? 'PLEASE WAIT...' : '+ ' + this.props.field.get('add_label', 'ADD PHOTOS')),
         h('div', { role: 'status' }, s.msg ? h('div', { className: 'ez-msg' + (s.bad ? ' ez-msg--bad' : '') }, s.msg) : null),
         h('div', { className: 'ez-grid' }, this.all().map(function (p) {
           var gone = self.isGone(p.src), fresh = s.fresh.indexOf(p.src) > -1;

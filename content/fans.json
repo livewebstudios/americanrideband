@@ -1,0 +1,53 @@
+{
+  "photos": [
+    {
+      "src": "assets/img/fans/arb-fans-01.jpg",
+      "thumb": "assets/img/fans/thumbs/arb-fans-01.jpg",
+      "w": 959,
+      "h": 878,
+      "caption": "group outdoors"
+    },
+    {
+      "src": "assets/img/fans/arb-fans-02.jpg",
+      "thumb": "assets/img/fans/thumbs/arb-fans-02.jpg",
+      "w": 1170,
+      "h": 1072,
+      "caption": "four friends"
+    },
+    {
+      "src": "assets/img/fans/arb-fans-03.jpg",
+      "thumb": "assets/img/fans/thumbs/arb-fans-03.jpg",
+      "w": 959,
+      "h": 878,
+      "caption": "group with hats"
+    },
+    {
+      "src": "assets/img/fans/arb-fans-04.jpg",
+      "thumb": "assets/img/fans/thumbs/arb-fans-04.jpg",
+      "w": 956,
+      "h": 875,
+      "caption": "big group indoors"
+    },
+    {
+      "src": "assets/img/fans/arb-fans-05.jpg",
+      "thumb": "assets/img/fans/thumbs/arb-fans-05.jpg",
+      "w": 933,
+      "h": 606,
+      "caption": "full tables at the show"
+    },
+    {
+      "src": "assets/img/fans/arb-fans-06.jpg",
+      "thumb": "assets/img/fans/thumbs/arb-fans-06.jpg",
+      "w": 1178,
+      "h": 927,
+      "caption": "three on the motorcycle"
+    },
+    {
+      "src": "assets/img/fans/arb-fans-07.jpg",
+      "thumb": "assets/img/fans/thumbs/arb-fans-07.jpg",
+      "w": 1600,
+      "h": 1038,
+      "caption": "packed room wide"
+    }
+  ]
+}

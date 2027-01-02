@@ -1,6 +1,6 @@
 # American Ride Band: Decap CMS (pinned to 3.1.2 in admin/index.html)
-# Two screens, one file each. No blog. The band adds and removes photos and shows.
-# The photo screen is our own field (admin/photos-widget.js). The green SAVE bar is admin/easy-save.js.
+# Three screens, one file each. No blog. The band adds and removes shows, band photos and fan photos.
+# Both photo screens are our own field (admin/photos-widget.js). The green SAVE bar is admin/easy-save.js.
 backend:
   name: git-gateway
   branch: main
@@ -15,19 +15,35 @@ public_folder: "/assets/posters"
 
 collections:
   - name: photos
-    label: "Photos"
+    label: "Band Photos"
     editor: { preview: false }
     files:
       - name: live
-        label: "Photos"
+        label: "Band Photos"
         file: "content/photos.json"
-        description: "Add or remove photos on the Media page."
+        description: "Add or remove photos in the Photos section of the Media page."
         fields:
-          - label: "Photos on the website"
+          - label: "Band photos on the website"
             name: photos
             widget: arb-photos
+            add_label: "ADD BAND PHOTOS"
             media_folder: "/assets/img/gallery/uploads"
             public_folder: "/assets/img/gallery/uploads"
+  - name: fans
+    label: "Fan Photos"
+    editor: { preview: false }
+    files:
+      - name: fans
+        label: "Fan Photos"
+        file: "content/fans.json"
+        description: "Add or remove photos in the With the Fans section of the Media page."
+        fields:
+          - label: "Fan photos on the website"
+            name: photos
+            widget: arb-photos
+            add_label: "ADD FAN PHOTOS"
+            media_folder: "/assets/img/fans/uploads"
+            public_folder: "/assets/img/fans/uploads"
   - name: tour
     label: "Tour Dates"
     editor: { preview: false }
