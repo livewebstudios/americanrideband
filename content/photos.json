@@ -1,6 +1,12 @@
 {
   "photos": [
     {
+      "src": "assets/img/gallery/uploads/photo-myeo3t83-0.jpg",
+      "w": 400,
+      "h": 295,
+      "caption": ""
+    },
+    {
       "src": "assets/img/gallery/arb-live-07.jpg",
       "thumb": "assets/img/gallery/thumbs/arb-live-07.jpg",
       "w": 701,
